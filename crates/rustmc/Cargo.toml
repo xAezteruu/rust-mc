@@ -1,0 +1,10 @@
+[package]
+name = "rustmc"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+protocol = { path = "../protocol" }
+flate2 = { workspace = true }
+tokio = { workspace = true }
+rand = "0.8"

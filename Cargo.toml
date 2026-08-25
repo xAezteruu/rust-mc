@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = ["crates/protocol", "crates/rustmc", "crates/rustmc-sonar"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+flate2 = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "time", "macros", "sync"] }

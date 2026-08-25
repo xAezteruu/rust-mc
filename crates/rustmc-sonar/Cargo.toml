@@ -1,0 +1,9 @@
+[package]
+name = "rustmc-sonar"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+rustmc = { path = "../rustmc" }
+protocol = { path = "../protocol" }
+tokio = { workspace = true }

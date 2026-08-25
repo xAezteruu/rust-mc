@@ -1,7 +1,46 @@
 # rust-mc
 
-Minecraft client from scratch in Rust (planned). Currently contains a working
-Python reference implementation of the Sonar anti-bot verification flow
-(protocol 774 / MC 1.21.11) used for joining servers behind Velocity proxies.
+Mineflayer-style Minecraft bot library, in Rust. No engine, no external protocol
+crates — only `flate2` for zlib.
 
-See [`sonar/SONAR_BYPASS.md`](sonar/SONAR_BYPASS.md).
+```
+crates/
+  protocol/      varint/varlong, strings, packet framing + zlib
+  rustmc/        Bot API (connect, login, config, play-state I/O)
+  rustmc-sonar/  Sonar anti-bot bypass module (gravity / protocol / vehicle)
+examples/
+sonar/           reverse-engineering notes and fixtures
+```
+
+## Status
+
+- [x] Protocol framing (varint, string, compression) — tested
+- [x] Login → configuration → play flow (`Bot::connect`)
+- [x] Sonar bypass core: gravity model, platform decoder, vehicle state machine — tested
+- [ ] Full async verification driver wiring the state machines to the wire
+- [ ] Chunk decoding, chat, movement
+
+## Example
+
+```no_run
+use rustmc::Bot;
+
+#[tokio::main]
+async fn main() {
+    let mut bot = Bot::builder()
+        .host("voltraz.xyz")
+        .port(25565)
+        .username("RustTeru")
+        .protocol(774)
+        .build();
+    let events = bot.connect().await.unwrap();
+    println!("{events:?}");
+}
+```
+
+## Build
+
+```sh
+cargo build --release
+cargo test --release
+```
