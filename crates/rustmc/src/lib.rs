@@ -15,7 +15,13 @@
 //! }
 //! ```
 
+pub mod cli;
 pub mod client;
+pub mod chat;
+pub mod combat;
 pub mod ids;
+pub mod inventory;
+pub mod movement;
+pub mod tui;
 
 pub use client::{Bot, BotBuilder};

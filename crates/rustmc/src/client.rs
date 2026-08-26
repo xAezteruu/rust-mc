@@ -7,7 +7,7 @@ use rand::Rng;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
 
-use crate::ids::{Ids, V1_21_11};
+use crate::ids::Ids;
 
 pub struct BotBuilder {
     host: String,
@@ -40,7 +40,12 @@ impl BotBuilder {
             port: self.port,
             username: self.username,
             protocol: self.protocol,
-            ids: V1_21_11,
+            ids: Ids::for_protocol(self.protocol).unwrap_or_else(|| {
+                panic!(
+                    "protocol {} has no verified packet table yet (supported: 47, 766-776)",
+                    self.protocol
+                )
+            }),
             threshold: -1,
             sock: None,
             buf: Vec::new(),

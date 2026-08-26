@@ -7,3 +7,6 @@
 pub mod gravity;
 pub mod vehicle;
 pub mod verifier;
+pub mod driver;
+
+pub use driver::{SonarBot, SonarBuilder, Outcome};

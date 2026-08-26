@@ -9,4 +9,4 @@ license = "MIT"
 
 [workspace.dependencies]
 flate2 = "1"
-tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "time", "macros", "sync"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "time", "macros", "sync", "signal"] }

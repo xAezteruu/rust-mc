@@ -3,7 +3,7 @@ use rustmc::Bot;
 #[tokio::main]
 async fn main() -> std::io::Result<()> {
     let mut bot = Bot::builder()
-        .host("voltraz.xyz")
+        .host("127.0.0.1")
         .port(25565)
         .username("RustTeru")
         .protocol(774)
