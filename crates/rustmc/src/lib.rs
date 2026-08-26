@@ -21,6 +21,7 @@ pub mod chat;
 pub mod combat;
 pub mod ids;
 pub mod inventory;
+pub mod manager;
 pub mod movement;
 pub mod tui;
 
